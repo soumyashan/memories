@@ -44,7 +44,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  transition: filter 0.35s ease;
+  transition: none;
   will-change: transform;
 }
 
@@ -57,7 +57,7 @@
   border-radius: var(--cc-radius);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transition: opacity 0.12s linear;
   will-change: transform;
 }
 

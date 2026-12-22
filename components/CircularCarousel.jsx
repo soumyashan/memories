@@ -56,18 +56,20 @@ export default function CircularCarousel({
 
   useEffect(() => {
     const animate = time => {
-      const dt = Math.min(0.032, (time - (lastRef.current || time)) / 1000)
+      const elapsed = time - (lastRef.current || time)
+      const dt = Math.min(0.01667, Math.max(0.001, elapsed / 1000))
       lastRef.current = time
 
       if (!dragRef.current.active && !hoveredRef.current && autoplay === 'drift') {
         const sign = direction === 'right' ? 1 : -1
-        velocityRef.current += (sign * speed - velocityRef.current) * (1 - Math.exp(-dt * 5))
+        const cruise = sign * speed * 1.8
+        velocityRef.current += (cruise - velocityRef.current) * (1 - Math.exp(-dt * 8))
         angleRef.current += velocityRef.current * dt
       }
 
       if (targetRef.current !== null && !dragRef.current.active) {
         const difference = targetRef.current - angleRef.current
-        angleRef.current += difference * (1 - Math.exp(-dt * 12 * (0.75 + momentum)))
+        angleRef.current += difference * (1 - Math.exp(-dt * 18 * (0.75 + momentum)))
         if (Math.abs(difference) < 0.03) {
           angleRef.current = targetRef.current
           targetRef.current = null
@@ -110,7 +112,7 @@ export default function CircularCarousel({
     const delta = event.clientX - dragRef.current.lastX
     dragRef.current.lastX = event.clientX
     dragRef.current.velocity = delta
-    angleRef.current += delta * 0.72
+    angleRef.current += delta * 0.82
   }
 
   const onPointerUp = event => {
